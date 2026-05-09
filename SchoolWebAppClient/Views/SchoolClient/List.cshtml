@@ -1,0 +1,45 @@
+@model IEnumerable<SchoolWebAppClient.Models.SchoolClient>
+
+@{
+    ViewData["Title"] = "Schools List";
+}
+
+<h1>Schools List</h1>
+
+<p>
+    <a asp-action="CreateSchool">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Sections</th>
+            <th>Director</th>
+            <th>Rating</th>
+            <th>WebSite</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var school in Model)
+        {
+            <tr>
+                <td>@school.Id</td>
+                <td>@school.Name</td>
+                <td>@school.Sections</td>
+                <td>@school.Director</td>
+                <td>@school.Rating</td>
+                <td>@school.WebSite</td>
+
+                <td>
+                    <a asp-action="EditSchool" asp-route-id="@school.Id">Edit</a> |
+                    <a asp-action="GetSchoolById" asp-route-id="@school.Id">Details</a> |
+                    <a asp-action="DeleteSchool" asp-route-id="@school.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
